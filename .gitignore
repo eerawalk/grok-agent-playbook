@@ -1,0 +1,25 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Secrets and local env (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# Python / tooling leftovers if you add scripts later
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Backups and conflict leftovers
+*.bak
+*.bak_*
+*.sync-conflict-*

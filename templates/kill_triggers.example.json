@@ -1,0 +1,40 @@
+{
+  "_comment": "EXAMPLE DATA ONLY. Fictional issuers and made-up prices. This is not a live portfolio, not a recommendation, and not copied from anyone's private file. Replace with your own names and thresholds.",
+  "updated": "2026-12-05",
+  "ruleset": "example-playbook-v1",
+  "market_crash_benchmark": {
+    "ticker": "SPX",
+    "name": "S&P 500 (example benchmark)",
+    "crash_drawdown_pct": -20.0,
+    "action": "Review crash GTC levels on the watchlist. The human places any order."
+  },
+  "owned": [
+    {
+      "ticker": "EXMPL",
+      "yahoo": "EXMPL",
+      "track": "B",
+      "sector": "software (example)",
+      "kill_trigger": "Gross margin below 50% for two consecutive quarters, OR net debt / EBITDA above 1.5x.",
+      "crash_drop_pct": -25.0,
+      "crash_gtc_t1": 80.0,
+      "crash_gtc_t2": 72.0,
+      "rule11_dilute_only": false,
+      "counts_toward_ticker_limit": true,
+      "source": "example only - not a real position"
+    }
+  ],
+  "watchlist": [
+    {
+      "ticker": "DEMO",
+      "yahoo": "DEMO",
+      "track": "A",
+      "sector": "industrials (example)",
+      "account": "tax-advantaged (example routing)",
+      "quote_unit": "USD",
+      "gtc_t1": 42.0,
+      "gtc_t2": 38.0,
+      "kill_trigger": "Trailing FCF after SBC below 400 million USD, OR ROIC below 15% in two consecutive fiscal years.",
+      "source": "example only - fictional watchlist name"
+    }
+  ]
+}
