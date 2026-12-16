@@ -1,5 +1,7 @@
 # grok-agent-playbook
 
+[![Validate playbook](https://github.com/eerawalk/grok-agent-playbook/actions/workflows/validate.yml/badge.svg)](https://github.com/eerawalk/grok-agent-playbook/actions/workflows/validate.yml)
+
 A public playbook for running a **personal multi-agent system** with [Grok Bot](https://grok.com) as chief of staff, a research automation (Gemini / Antigravity) that writes structured inbox reports, and a coding agent that ships approved changes.
 
 This is a description of a working setup, plus copy-paste templates. It is **not** a hosted product, **not** investment advice, and **not** a dump of anyone's private vault.
