@@ -1,0 +1,18 @@
+{
+  "_comment": "EXAMPLE ONLY. Sanitized MCP server config shape. Copy to your tool's real config location, replace every placeholder, and keep the real file out of git (see .gitignore: *.local.json). Never commit a real token.",
+  "mcpServers": {
+    "vault-files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./vault-example"],
+      "env": {}
+    },
+    "example-api": {
+      "command": "python3",
+      "args": ["./tools/example_api_server.py"],
+      "env": {
+        "EXAMPLE_API_KEY": "${EXAMPLE_API_KEY}",
+        "EXAMPLE_BASE_URL": "https://api.example.com"
+      }
+    }
+  }
+}

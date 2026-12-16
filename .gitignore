@@ -23,3 +23,6 @@ venv/
 *.bak
 *.bak_*
 *.sync-conflict-*
+
+# Local MCP/tool configs with real values (examples stay committed)
+*.local.json
