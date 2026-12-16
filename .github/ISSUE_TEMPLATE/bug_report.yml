@@ -1,0 +1,21 @@
+name: Bug report
+description: A broken link, wrong instruction, or validator false result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: File and line if you have them. No private data, real balances, or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it say or do instead?
+  - type: checkboxes
+    id: validator
+    attributes:
+      label: Validator
+      options:
+        - label: I ran `python3 scripts/validate_playbook.py` and included its output

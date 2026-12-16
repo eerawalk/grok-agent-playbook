@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Community files: code of conduct, security policy, issue forms, pull
+  request template, and a weekly Dependabot config for GitHub Actions.
+- CI status badge in the README; the validator now also requires the code
+  of conduct and security policy to exist.
+
+### Added
+
 - `scripts/validate_playbook.py`: offline, standard-library-only validator
   for required files, relative Markdown links, balanced code fences, JSON
   examples, placeholder-only MCP env values, and token-shaped strings.

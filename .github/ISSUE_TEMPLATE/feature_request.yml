@@ -1,0 +1,16 @@
+name: Template or pattern request
+description: A routine, prompt template, or workflow pattern the playbook should cover
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What workflow is missing?
+      description: The recurring agent job, its inputs, and what "silent unless there is a signal" means for it.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Write level and guardrails
+      description: Which write level (0-3) does it run at, and what must it never do?

@@ -21,6 +21,8 @@ REQUIRED_FILES = [
     "README.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
     "LICENSE",
     "docs/architecture.md",
     "docs/change-management.md",
