@@ -6,6 +6,39 @@ This is a description of a working setup, plus copy-paste templates. It is **not
 
 Companion research tool: [fcf-screener](https://github.com/eerawalk/fcf-screener) - screen US-listed companies by free-cash-flow yield after stock-based compensation, with share counts adjusted for later splits.
 
+## Quick start
+
+You need Python 3.10+ for the validator (standard library only, offline) and
+a folder you are willing to call the vault. No account, API key, or hosted
+service is required to try the pattern.
+
+```bash
+git clone https://github.com/eerawalk/grok-agent-playbook.git
+cd grok-agent-playbook
+python3 scripts/validate_playbook.py
+python3 -m unittest discover -s tests
+```
+
+Then adapt it to your setup, in this order:
+
+1. **Create the vault skeleton** from [docs/architecture.md](docs/architecture.md):
+   `AGENTS.md` with the standing rules and write levels, `agents/inbox/` for
+   reports, and one SSOT file per topic. Keep secrets outside the vault.
+2. **Copy the templates you will actually run** from `templates/` - start
+   with [templates/ANTI_HALLUCINATION_RULES.md](templates/ANTI_HALLUCINATION_RULES.md)
+   at the top of every prompt and one routine, not all four.
+3. **Wire tools with placeholders first.** [examples/mcp-servers.example.json](examples/mcp-servers.example.json)
+   shows the config shape; the real file stays local (`*.local.json`,
+   git-ignored) with keys read from the environment. Scope any filesystem
+   server to the vault folder only.
+4. **Dry-run one routine** against yesterday's inbox file and check the two
+   sampled numbers yourself before you let it ping you. Silent unless there
+   is a signal is the default, not an afterthought.
+5. **Re-run the validator** after your edits. It fails on broken relative
+   links, unbalanced code fences, invalid JSON examples, non-placeholder
+   env values in the MCP example, and token-shaped strings anywhere in the
+   repo - the same checks CI runs on every pull request.
+
 ## What this system does
 
 - A **Windows PC**, an **always-on host**, and a **phone** share one personal knowledge vault over a file-sync tool (Syncthing).
@@ -79,10 +112,19 @@ The anti-hallucination block that starts every agent prompt is in [templates/ANT
 | [templates/agent-report.md](templates/agent-report.md) | Inbox report with FACT / CONCLUSION / UNCERTAIN |
 | [templates/decision-card.md](templates/decision-card.md) | Decision card |
 | [templates/kill_triggers.example.json](templates/kill_triggers.example.json) | Example kill-trigger file (fictional tickers) |
+| [templates/prompt-research-task.md](templates/prompt-research-task.md) | One-off research task prompt (write level 1, inbox report out) |
+| [templates/prompt-coding-task.md](templates/prompt-coding-task.md) | Approved coding task prompt (write level 2, diff + verification out) |
+| [examples/README.md](examples/README.md) | Sanitized examples index: MCP config shape, placeholder and scoping rules |
+| [examples/mcp-servers.example.json](examples/mcp-servers.example.json) | MCP server config example (placeholders only, real file stays local) |
+| [scripts/validate_playbook.py](scripts/validate_playbook.py) | Offline validator: links, fences, JSON examples, secret shapes |
 
 ## Built with Grok
 
 This playbook was written and is maintained with [Grok Build](https://grok.com/builders) and Grok Bot. The architecture, the research-first verification loop, and the templates were extracted from a live personal setup, then rewritten as general patterns with private data removed.
+
+## Contributing and changelog
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the ground rules (no private data, patterns not a product, the human stays in charge) and [CHANGELOG.md](CHANGELOG.md) for what changed when. Run `python3 scripts/validate_playbook.py` before opening a pull request.
 
 ## License
 
